@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>RugShield AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070d;--bdr:rgba(255,255,255,.09);--g:#00ff88;--r:#ff3b5c;--y:#ffd60a;--bl:#38bdf8;--pu:#a78bfa;--mu:#4a5568;--tx:#e2e8f0;--tx2:#94a3b8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--tx);font-family:'Syne',sans-serif;min-height:100vh;overflow-x:hidden}
+.vbg{position:fixed;inset:0;z-index:0}.vbg video{width:100%;height:100%;object-fit:cover;opacity:.38}
+.vbg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,13,.5) 0%,rgba(5,7,13,.15) 40%,rgba(5,7,13,.15) 60%,rgba(5,7,13,.75) 100%)}
+header{position:sticky;top:0;z-index:200;background:rgba(5,7,13,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr)}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 24px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{width:36px;height:36px;border-radius:50%;border:2px solid rgba(0,255,136,.5);object-fit:cover}
+.ln{font-size:18px;font-weight:800;color:#fff;letter-spacing:-.5px}.ln span{color:var(--g)}
+.ls{font-family:'Space Mono',monospace;font-size:9px;color:var(--mu);letter-spacing:2px}
+.prices{display:flex;gap:16px;align-items:center}
+.pdot{width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g);animation:blink 2s infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+.pi{display:flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:11px}
+.ps{color:var(--mu);font-size:10px}.pv{color:#fff;font-weight:700}
+.pc{font-size:9px;padding:2px 5px;border-radius:3px;font-weight:700}
+.up{background:rgba(0,255,136,.15);color:var(--g)}.dn{background:rgba(255,59,92,.15);color:var(--r)}
+main{position:relative;z-index:10;max-width:980px;margin:0 auto;padding:28px 18px 80px}
+.card{background:rgba(8,12,20,.88);border:1px solid var(--bdr);border-radius:14px;backdrop-filter:blur(14px)}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sht{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--mu);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.bdg{font-size:8px;padding:2px 7px;border-radius:3px;font-weight:700;letter-spacing:.5px}
+.bdg-g{background:rgba(0,255,136,.1);color:var(--g);border:1px solid rgba(0,255,136,.25)}
+.bdg-p{background:rgba(167,139,250,.1);color:var(--pu);border:1px solid rgba(167,139,250,.25)}
+.bdg-b{background:rgba(56,189,248,.1);color:var(--bl);border:1px solid rgba(56,189,248,.25)}
+.rbtn{font-family:'Space Mono',monospace;font-size:9px;color:var(--mu);background:none;border:1px solid var(--bdr);padding:3px 9px;border-radius:4px;cursor:pointer;transition:all .2s}
+.rbtn:hover{border-color:var(--g);color:var(--g)}
+.hero{text-align:center;margin-bottom:26px}
+.hbadge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.2);color:var(--g);font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;padding:5px 14px;border-radius:20px;margin-bottom:14px}
+h1{font-size:clamp(24px,5vw,46px);font-weight:800;line-height:1.1;letter-spacing:-2px;margin-bottom:8px}
+.ac{background:linear-gradient(90deg,var(--g),#00ccff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--tx2);font-size:13px;max-width:500px;margin:0 auto 20px;line-height:1.6}
+.srow{display:flex;gap:10px;max-width:700px;margin:0 auto}
+.ci{flex:1;background:rgba(5,7,13,.9);border:1px solid var(--bdr);color:var(--tx);font-family:'Space Mono',monospace;font-size:12px;padding:13px 18px;border-radius:10px;outline:none;transition:border-color .2s}
+.ci::placeholder{color:var(--mu)}.ci:focus{border-color:rgba(0,255,136,.5)}
+.sb{background:linear-gradient(135deg,var(--g),#00ccff);color:#000;border:none;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;padding:13px 26px;border-radius:10px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.sb:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,255,136,.28)}
+.sb:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.ebx{color:var(--r);font-size:12px;margin-top:8px;display:none;font-family:'Space Mono',monospace}.ebx.on{display:block}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}
+.pcrd{background:rgba(8,12,20,.88);border:1px solid var(--bdr);border-radius:10px;padding:13px 14px}
+.pcrd-l{font-family:'Space Mono',monospace;font-size:9px;color:var(--mu);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.pcrd-v{font-size:16px;font-weight:800;color:#fff}
+.tgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:24px}
+.tc{background:rgba(8,12,20,.88);border:1px solid var(--bdr);border-radius:10px;padding:10px 11px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.tc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--g),transparent)}
+.tc:hover{border-color:rgba(0,255,136,.4);transform:translateY(-2px)}
+.tc-s{font-weight:800;font-size:12px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-p{font-family:'Space Mono',monospace;font-size:10px;color:var(--tx2);margin:3px 0}
+.tc-c{font-family:'Space Mono',monospace;font-size:10px;font-weight:700}
+.tc-v{font-size:9px;color:var(--mu);margin-top:2px}
+.smsg{text-align:center;padding:20px;color:var(--mu);font-size:12px;font-family:'Space Mono',monospace}
+.ld{display:none;text-align:center;padding:40px}.ld.on{display:block}
+.sp{width:36px;height:36px;border:3px solid var(--bdr);border-top-color:var(--g);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ld p{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--mu)}
+#res{display:none}#res.on{display:block}
+.thdr{padding:16px 20px;display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.tl{display:flex;align-items:center;gap:12px}
+.tav{width:46px;height:46px;background:linear-gradient(135deg,#7c3aed,var(--g));border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;color:#fff;flex-shrink:0}
+.tnm{font-size:17px;font-weight:800}
+.tca{font-family:'Space Mono',monospace;font-size:9px;color:var(--mu);margin-top:2px;cursor:pointer}.tca:hover{color:var(--g)}
+.tmc{font-size:11px;color:var(--g);font-weight:700;margin-top:3px}.tr{text-align:right}
+.tpr{font-size:19px;font-weight:800}.tch{font-size:12px;margin-top:2px}
+.tch.pos{color:var(--g)}.tch.neg{color:var(--r)}.tfd{font-size:10px;color:var(--mu);margin-top:2px}
+.srcr{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.srb{font-size:9px;font-family:'Space Mono',monospace;padding:2px 8px;border-radius:3px;border:1px solid}
+.srb.ok{background:rgba(0,255,136,.1);color:var(--g);border-color:rgba(0,255,136,.3)}
+.srb.no{background:rgba(100,100,100,.06);color:var(--mu);border-color:var(--bdr)}
+.scrd{padding:18px 22px;display:flex;align-items:center;gap:22px;margin-bottom:10px}
+.sring{position:relative;flex-shrink:0}.sring svg{transform:rotate(-90deg)}
+.sn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:22px;font-weight:900;font-family:'Space Mono',monospace}
+.si{flex:1}
+.sc-lbl{font-family:'Space Mono',monospace;font-size:9px;color:var(--mu);letter-spacing:2px;margin-bottom:5px}
+.sc-sc{font-size:26px;font-weight:900;font-family:'Space Mono',monospace;line-height:1}
+.scbdg{display:inline-block;padding:5px 16px;border-radius:6px;font-weight:800;font-size:13px;margin-top:8px;border:2px solid;letter-spacing:.5px}
+.scbdg.good{background:rgba(0,255,136,.1);color:var(--g);border-color:rgba(0,255,136,.4)}
+.scbdg.warn{background:rgba(255,214,10,.1);color:var(--y);border-color:rgba(255,214,10,.4)}
+.scbdg.danger{background:rgba(255,59,92,.1);color:var(--r);border-color:rgba(255,59,92,.4)}
+.scbdg.muted{background:rgba(100,100,100,.1);color:var(--mu);border-color:var(--bdr)}
+.sc-sub{font-family:'Space Mono',monospace;font-size:9px;color:var(--mu);margin-top:8px;line-height:1.6}
+.slbl{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--mu);text-transform:uppercase;margin:14px 0 7px;display:flex;align-items:center;gap:8px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.mc{background:rgba(8,12,20,.88);border:1px solid var(--bdr);border-radius:10px;padding:11px;border-left:3px solid transparent}
+.mc.safe{border-left-color:rgba(0,255,136,.7)}.mc.warn{border-left-color:rgba(255,214,10,.7)}.mc.danger{border-left-color:rgba(255,59,92,.8)}.mc.info{border-left-color:rgba(167,139,250,.6)}
+.mc-l{font-size:9px;color:var(--mu);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.mc-v{font-size:15px;font-weight:800}
+.mc-v.safe{color:var(--g)}.mc-v.warn{color:var(--y)}.mc-v.danger{color:var(--r)}.mc-v.info{color:var(--pu)}
+.mc-s{font-size:9px;color:var(--mu);margin-top:2px}.mc-src{font-size:8px;margin-top:3px;font-family:'Space Mono',monospace;opacity:.4;color:var(--g)}
+.aw{display:flex;flex-wrap:wrap;gap:6px;padding:12px}
+.ab{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700}
+.ab.ok{background:rgba(0,255,136,.1);color:var(--g);border:1px solid rgba(0,255,136,.3)}
+.ab.bad{background:rgba(255,59,92,.1);color:var(--r);border:1px solid rgba(255,59,92,.3)}
+.ab.warn{background:rgba(255,214,10,.1);color:var(--y);border:1px solid rgba(255,214,10,.3)}
+.rw{padding:12px}
+.ri{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--bdr)}.ri:last-child{border-bottom:none}
+.ri-ic{font-size:13px;flex-shrink:0;margin-top:1px}.ri-nm{font-size:12px;font-weight:700}
+.ri-nm.danger{color:var(--r)}.ri-nm.warn,.ri-nm.warning{color:var(--y)}.ri-nm.info{color:var(--pu)}
+.ri-vl{background:rgba(255,255,255,.06);padding:1px 6px;border-radius:3px;font-family:'Space Mono',monospace;font-size:10px;margin-left:5px}
+.ri-dc{font-size:11px;color:var(--tx2);margin-top:2px;line-height:1.4}
+.bmw{width:100%;height:500px;border-radius:14px;overflow:hidden;border:1px solid var(--bdr)}
+.bmw iframe{width:100%;height:100%;border:none;display:block}
+.trdg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.trd{display:block;text-align:center;padding:11px;border-radius:10px;text-decoration:none;font-size:11px;font-weight:700;transition:all .2s;border:1px solid var(--bdr);color:var(--tx2);background:rgba(8,12,20,.88)}
+.trd:hover{transform:translateY(-2px);border-color:rgba(0,255,136,.4);color:var(--g)}
+.trd-i{font-size:16px;display:block;margin-bottom:3px}
+footer{text-align:center;padding:20px;color:var(--mu);font-size:11px;border-top:1px solid var(--bdr);position:relative;z-index:10}
+footer a{color:var(--mu);text-decoration:none}footer a:hover{color:var(--g)}
+@media(max-width:760px){.prices{display:none}.tgrid{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(2,1fr)}.trdg{grid-template-columns:repeat(2,1fr)}.pgrid{grid-template-columns:repeat(2,1fr)}.srow{flex-direction:column}.bmw{height:360px}}
+@media(max-width:480px){.tgrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="vbg"><video autoplay muted loop playsinline><source src="bg.mp4" type="video/mp4"></video></div>
+<header>
+  <div class="hdr">
+    <div class="logo">
+      <img src="logo.jpg" alt="RugShield" onerror="this.style.display='none'">
+      <div><div class="ln">RugShield <span>AI</span></div><div class="ls">SOLANA TOKEN ANALYST</div></div>
+    </div>
+    <div class="prices">
+      <div class="pdot"></div>
+      <div class="pi"><span class="ps">SOL</span><span class="pv" id="pSOL">—</span><span class="pc" id="cSOL"></span></div>
+      <div class="pi"><span class="ps">BTC</span><span class="pv" id="pBTC">—</span><span class="pc" id="cBTC"></span></div>
+      <div class="pi"><span class="ps">ETH</span><span class="pv" id="pETH">—</span><span class="pc" id="cETH"></span></div>
+      <div class="pi"><span class="ps">BNB</span><span class="pv" id="pBNB">—</span><span class="pc" id="cBNB"></span></div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="hbadge">⚡ GOPLUSLABS · RUGCHECK · DEXSCREENER</div>
+    <h1>Scan Any Solana Token<br><span class="ac">With RugShield AI</span></h1>
+    <p>Insiders, bundlers, snipers, LP burn &amp; phishing — powered by GoPlus Security + RugCheck on-chain data.</p>
+    <div class="srow">
+      <input class="ci" id="caInput" placeholder="Paste Solana contract address (CA)…" autocomplete="off" spellcheck="false">
+      <button class="sb" id="scanBtn" onclick="scan()">⚡ Scan Token</button>
+    </div>
+    <div class="ebx" id="ebx"></div>
+  </div>
+  <div style="margin-bottom:22px">
+    <div class="sh"><div class="sht">── Market Pulse <span class="bdg bdg-g">DEXSCREENER</span></div><button class="rbtn" onclick="loadPulse()">↻ Refresh</button></div>
+    <div class="pgrid" id="pulseGrid">
+      <div class="pcrd"><div class="pcrd-l">Loading…</div><div class="pcrd-v">—</div></div>
+      <div class="pcrd"><div class="pcrd-l">Loading…</div><div class="pcrd-v">—</div></div>
+      <div class="pcrd"><div class="pcrd-l">Loading…</div><div class="pcrd-v">—</div></div>
+      <div class="pcrd"><div class="pcrd-l">Loading…</div><div class="pcrd-v">—</div></div>
+    </div>
+  </div>
+  <div style="margin-bottom:28px">
+    <div class="sh"><div class="sht">── Trending on Solana <span class="bdg bdg-g">🚀 TOP BOOSTED</span></div><button class="rbtn" onclick="loadTrending()">↻ Refresh</button></div>
+    <div id="trendBox"><div class="smsg">Loading trending tokens…</div></div>
+  </div>
+  <div class="ld" id="ld"><div class="sp"></div><p>SCANNING · GOPLUSLABS · RUGCHECK · DEXSCREENER…</p></div>
+  <div id="res">
+    <div class="card thdr">
+      <div class="tl">
+        <div class="tav" id="tokAv">?</div>
+        <div><div class="tnm" id="tokName">—</div><div class="tca" id="tokCa">—</div><div class="tmc" id="tokMc"></div></div>
+      </div>
+      <div class="tr"><div class="tpr" id="tokPr">—</div><div class="tch" id="tokCh">—</div><div class="tfd" id="tokFd"></div></div>
+    </div>
+    <div class="srcr" id="srcRow"></div>
+    <div class="card scrd">
+      <div class="sring">
+        <svg width="90" height="90" viewBox="0 0 90 90">
+          <circle cx="45" cy="45" r="38" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="7"/>
+          <circle id="scoreArc" cx="45" cy="45" r="38" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="238.76" style="transition:stroke-dashoffset 1.1s ease,stroke .3s"/>
+        </svg>
+        <div class="sn" id="scoreN" style="color:var(--mu)">?</div>
+      </div>
+      <div class="si">
+        <div class="sc-lbl">RISK ANALYSIS</div>
+        <div class="sc-sc" id="scScore" style="color:var(--mu)">—</div>
+        <div id="scBadge"></div>
+        <div class="sc-sub" id="scSub"></div>
+      </div>
+    </div>
+    <div class="slbl">── Market Data <span class="bdg bdg-b">DexScreener</span></div>
+    <div class="g5" id="mktGrid"></div>
+    <div class="slbl">── Risk Metrics <span class="bdg bdg-g">GoPlus + RugCheck On-Chain</span></div>
+    <div class="g5" id="riskGrid"></div>
+    <div class="slbl">── Authorities &amp; Flags <span class="bdg bdg-p">GoPlus + RugCheck</span></div>
+    <div class="card aw" id="authWrap"></div>
+    <div class="slbl">── Full Risk Breakdown <span class="bdg bdg-p">RugCheck</span></div>
+    <div class="card rw" id="risksWrap"></div>
+    <div class="slbl">── Holder Bubble Map <span class="bdg bdg-b">BubbleMaps</span></div>
+    <div class="bmw"><iframe id="bmapFrame" src="about:blank" allowfullscreen loading="lazy"></iframe></div>
+    <div class="slbl">── Trade on</div>
+    <div class="trdg" id="tradeGrid"></div>
+  </div>
+</main>
+<footer>⚡ <strong style="color:#fff">RugShield AI</strong> &nbsp;·&nbsp; <a href="https://rugcheck.xyz" target="_blank">RugCheck</a> · <a href="https://gopluslabs.io" target="_blank">GoPlus</a> · <a href="https://dexscreener.com" target="_blank">DexScreener</a> &nbsp;·&nbsp; DYOR</footer>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id);};
+
+// ── Safe fetch ──────────────────────────────────────────────────────
+function gf(url,ms){
+  return fetch(url,{signal:AbortSignal.timeout(ms||12000)})
+    .then(function(r){return r.ok?r.json():null;})
+    .catch(function(){return null;});
+}
+
+// ── Type-safe helpers — ZERO undefined/NaN possible ─────────────────
+function N(v){var n=parseFloat(v);return(isNaN(n)||!isFinite(n))?0:n;}
+function I(v){var n=parseInt(v);return isNaN(n)?0:n;}
+function S(v,fb){
+  if(v===null||v===undefined)return fb||"";
+  var s=String(v).trim();
+  return(s===""||s==="undefined"||s==="null")?(fb||""):s;
+}
+
+// ── Formatters ───────────────────────────────────────────────────────
+function fmt(n){n=N(n);if(!n)return"N/A";if(n>=1e9)return"$"+(n/1e9).toFixed(2)+"B";if(n>=1e6)return"$"+(n/1e6).toFixed(2)+"M";if(n>=1e3)return"$"+(n/1e3).toFixed(1)+"K";return"$"+Math.round(n).toLocaleString();}
+function fmtN(n){n=N(n);if(!n)return"N/A";if(n>=1e9)return(n/1e9).toFixed(2)+"B";if(n>=1e6)return(n/1e6).toFixed(2)+"M";if(n>=1e3)return(n/1e3).toFixed(1)+"K";return Math.round(n).toLocaleString();}
+function fmtP(p){p=N(p);if(!p)return"$—";if(p>=1000)return"$"+Math.round(p).toLocaleString();if(p>=1)return"$"+p.toFixed(3);if(p>=0.01)return"$"+p.toFixed(5);if(p>=0.000001)return"$"+p.toFixed(8);return"$"+p.toExponential(2);}
+function pct(v){return N(v).toFixed(1)+"%";}
+function validCA(ca){return/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(ca);}
+function lvl(v,hi,mid){v=N(v);return v>=hi?"danger":v>=mid?"warn":"safe";}
+function lvlL(v,lo,mid){v=N(v);return v<=lo?"danger":v<=mid?"warn":"safe";}
+
+// ══ PRICES — Binance direct (open CORS, no key needed) ══════════════
+function setPr(s,price,chg){
+  if(!price)return;
+  $("p"+s).textContent=price>=1000?"$"+Math.round(price).toLocaleString():"$"+price.toFixed(2);
+  var el=$("c"+s);
+  el.textContent=(chg>=0?"▲":"▼")+Math.abs(chg).toFixed(1)+"%";
+  el.className="pc "+(chg>=0?"up":"dn");
+}
+function loadPrices(){
+  // Binance — free, open CORS, direct browser fetch, never rate-limits
+  Promise.all([
+    gf("https://api.binance.com/api/v3/ticker/24hr?symbol=SOLUSDT",6000),
+    gf("https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT",6000),
+    gf("https://api.binance.com/api/v3/ticker/24hr?symbol=ETHUSDT",6000),
+    gf("https://api.binance.com/api/v3/ticker/24hr?symbol=BNBUSDT",6000),
+  ]).then(function(arr){
+    var sol=arr[0],btc=arr[1],eth=arr[2],bnb=arr[3];
+    if(sol&&N(sol.lastPrice)>0){
+      setPr("SOL",N(sol.lastPrice),N(sol.priceChangePercent));
+      setPr("BTC",N(btc&&btc.lastPrice),N(btc&&btc.priceChangePercent));
+      setPr("ETH",N(eth&&eth.lastPrice),N(eth&&eth.priceChangePercent));
+      setPr("BNB",N(bnb&&bnb.lastPrice),N(bnb&&bnb.priceChangePercent));
+      return;
+    }
+    // Fallback: CoinGecko
+    return gf("https://api.coingecko.com/api/v3/simple/price?ids=solana,bitcoin,ethereum,binancecoin&vs_currencies=usd&include_24hr_change=true",8000);
+  }).then(function(d){
+    if(!d)return;
+    if(d.solana&&N(d.solana.usd)>0){
+      setPr("SOL",N(d.solana.usd),N(d.solana.usd_24h_change));
+      setPr("BTC",N(d.bitcoin.usd),N(d.bitcoin.usd_24h_change));
+      setPr("ETH",N(d.ethereum.usd),N(d.ethereum.usd_24h_change));
+      setPr("BNB",N(d.binancecoin.usd),N(d.binancecoin.usd_24h_change));
+    }
+  }).catch(function(){});
+}
+
+// ══ MARKET PULSE ════════════════════════════════════════════════════
+function loadPulse(){
+  gf("https://api.dexscreener.com/token-boosts/top/v1").then(function(b){
+    var arr=Array.isArray(b)?b:[];
+    var sol=arr.filter(function(t){return t&&t.chainId==="solana";});
+    var cas=sol.slice(0,8).map(function(t){return t.tokenAddress;}).filter(Boolean).join(",");
+    if(!cas){renderPulse(sol.length,0,0,0);return;}
+    return gf("https://api.dexscreener.com/latest/dex/tokens/"+cas).then(function(pd){
+      var vol=0,liq=0,txns=0;
+      ((pd&&pd.pairs)||[]).filter(function(p){return p.chainId==="solana";}).forEach(function(p){
+        vol+=N(p.volume&&p.volume.h24);
+        liq+=N(p.liquidity&&p.liquidity.usd);
+        txns+=N(p.txns&&p.txns.h24&&p.txns.h24.buys)+N(p.txns&&p.txns.h24&&p.txns.h24.sells);
+      });
+      renderPulse(sol.length,vol,liq,txns);
+    });
+  }).catch(function(){
+    $("pulseGrid").innerHTML="<div class=\"pcrd\" style=\"grid-column:1/-1\"><div class=\"pcrd-l\">Unavailable</div></div>";
+  });
+}
+function renderPulse(cnt,vol,liq,txns){
+  $("pulseGrid").innerHTML=[
+    {l:"🚀 Trending Tokens",v:cnt>0?cnt+" on Solana":"N/A"},
+    {l:"💰 Vol 24h (top 8)",v:vol>0?fmt(vol):"N/A"},
+    {l:"💧 Liquidity (top 8)",v:liq>0?fmt(liq):"N/A"},
+    {l:"📊 TXs 24h (top 8)",v:txns>0?fmtN(txns):"N/A"},
+  ].map(function(s){return"<div class=\"pcrd\"><div class=\"pcrd-l\">"+s.l+"</div><div class=\"pcrd-v\">"+s.v+"</div></div>";}).join("");
+}
+
+// ══ TRENDING ════════════════════════════════════════════════════════
+function loadTrending(){
+  var box=$("trendBox");
+  box.innerHTML="<div class=\"smsg\">Loading…</div>";
+  gf("/api/trending").then(function(r){
+    var tokens=(r&&Array.isArray(r.tokens))?r.tokens:[];
+    if(!tokens.length){
+      box.innerHTML="<div class=\"smsg\" style=\"color:var(--y)\">⚠ No data · <button class=\"rbtn\" onclick=\"loadTrending()\">↻ Retry</button></div>";
+      return;
+    }
+    var html="<div class=\"tgrid\">";
+    tokens.forEach(function(t){
+      var sym=S(t.symbol,S(t.address,"???").slice(0,6)).slice(0,8);
+      var ca=S(t.address,"");
+      var isUp=N(t.priceChange24h)>=0;
+      html+="<div class=\"tc\" onclick=\"fillCA('"+ca+"')\" title=\""+sym+"\">";
+      html+="<div class=\"tc-s\">"+sym+"</div>";
+      html+="<div class=\"tc-p\">"+fmtP(t.price)+"</div>";
+      html+="<div class=\"tc-c "+(isUp?"up":"dn")+"\">"+(isUp?"▲":"▼")+Math.abs(N(t.priceChange24h)).toFixed(1)+"%</div>";
+      html+="<div class=\"tc-v\">Vol "+fmt(t.volume24h)+"</div>";
+      if(N(t.boostAmount)>0)html+="<div style=\"font-size:8px;color:var(--y);margin-top:2px\">⚡ "+Math.round(N(t.boostAmount))+"pts</div>";
+      html+="</div>";
+    });
+    html+="</div>";
+    box.innerHTML=html;
+  }).catch(function(){
+    box.innerHTML="<div class=\"smsg\" style=\"color:var(--r)\">Error loading trending</div>";
+  });
+}
+function fillCA(ca){if(ca&&ca!=="undefined"){$("caInput").value=ca;scan();}}
+
+// ══ GOPLUS PARSER — primary risk source ═════════════════════════════
+// GoPlus /v1/solana/token_security returns token_security object
+function parseGP(gp){
+  var D={
+    isHoneypot:false,cannotBuy:false,cannotSell:false,
+    mintAuth:null,freezeAuth:null,
+    isRenounced:false,
+    lpLocked:0,lpBurnt:0,
+    top10Pct:0,devPct:0,
+    creatorPct:0,
+    holderCount:0,
+    isMutable:false,
+    gpFlags:[]
+  };
+  if(!gp||typeof gp!=="object")return D;
+  D.isHoneypot=gp.is_honeypot==="1";
+  D.cannotBuy=gp.cannot_buy==="1";
+  D.cannotSell=gp.cannot_sell==="1"||gp.sell_tax==="1";
+  D.mintAuth=gp.mint_authority;
+  D.freezeAuth=gp.freeze_authority;
+  D.isRenounced=gp.is_renounced==="1";
+  D.isMutable=gp.metadata_mutable==="1";
+  D.holderCount=I(gp.holder_count)||I(gp.holders_count)||0;
+  // LP
+  D.lpLocked=N(gp.lp_locked_percent||gp.lp_lock_ratio||0)*100;
+  if(D.lpLocked>1)D.lpLocked=Math.min(100,D.lpLocked);
+  else D.lpLocked=Math.min(100,D.lpLocked*100);
+  D.lpBurnt=N(gp.lp_burned_percent||0);
+  // Top 10
+  if(Array.isArray(gp.holders)){
+    var sum=0;
+    gp.holders.slice(0,10).forEach(function(h){sum+=N(h.percent)*100;});
+    D.top10Pct=Math.round(sum*10)/10;
+  }
+  // Dev/creator
+  D.devPct=N(gp.creator_percent||gp.dev_percent||0)*100;
+  if(D.devPct>1)D.devPct=Math.min(100,D.devPct);
+  else D.devPct=Math.min(100,D.devPct*100);
+  D.creatorPct=D.devPct;
+  // Flags for display
+  if(D.isHoneypot)D.gpFlags.push({t:"🍯 HONEYPOT",c:"bad"});
+  if(D.cannotBuy)D.gpFlags.push({t:"🚫 Cannot Buy",c:"bad"});
+  if(D.cannotSell)D.gpFlags.push({t:"🚫 Cannot Sell",c:"bad"});
+  if(gp.is_open_source==="0")D.gpFlags.push({t:"⚠️ Not Open Source",c:"warn"});
+  if(gp.is_proxy==="1")D.gpFlags.push({t:"⚠️ Proxy Contract",c:"warn"});
+  return D;
+}
+
+// ══ RUGCHECK PARSER ══════════════════════════════════════════════════
+function parseRC(rc){
+  var D={
+    name:null,symbol:null,
+    score:0,
+    insidersPct:0,bundlerPct:0,snipersPct:0,phishingPct:0,
+    burntPct:0,top10Pct:0,devPct:0,
+    numHolders:0,
+    mintRevoked:null,freezeRevoked:null,
+    isHoneypot:false,isRugged:false,
+    graphInsiders:false,metaMutable:false,
+    allRisks:[],creatorRisk:null
+  };
+  if(!rc||typeof rc!=="object")return D;
+  D.name  =S(rc.tokenMeta&&rc.tokenMeta.name)  ||S(rc.fileMeta&&rc.fileMeta.name)  ||null;
+  D.symbol=S(rc.tokenMeta&&rc.tokenMeta.symbol)||S(rc.fileMeta&&rc.fileMeta.symbol)||null;
+  var dec=I(rc.token&&rc.token.decimals)||6;
+  var rawSup=N(rc.token&&rc.token.supply);
+  var total=rawSup>0?rawSup/Math.pow(10,dec):0;
+  var holders=[];
+  if(Array.isArray(rc.topHolders)){
+    holders=rc.topHolders.map(function(h){
+      var d2=I(h.decimals)||dec;
+      var ui=N(h.amount)/Math.pow(10,d2);
+      return{addr:S(h.address),owner:S(h.owner)||S(h.address),pct:total>0?(ui/total)*100:0,insider:h.insider===true};
+    });
+  }
+  D.top10Pct=Math.round(holders.slice(0,10).reduce(function(s,h){return s+h.pct;},0)*10)/10;
+  var cA=typeof rc.creator==="string"&&rc.creator?rc.creator:null;
+  var ch=cA?holders.find(function(h){return h.owner===cA||h.addr===cA;}):null;
+  D.devPct=Math.round((ch?ch.pct:0)*10)/10;
+  var flagPct=holders.filter(function(h){return h.insider;}).reduce(function(s,h){return s+h.pct;},0);
+  var nets=Array.isArray(rc.insiderNetworks)?rc.insiderNetworks:[];
+  var netPct=0;
+  if(nets.length&&total>0)netPct=nets.reduce(function(s,n){return s+N(n.tokenAmount);},0)/Math.pow(10,dec)/total*100;
+  D.insidersPct=Math.round(Math.max(flagPct,netPct)*10)/10;
+  // LP
+  var bp=0;
+  if(rc.lpLockedPct!=null){bp=N(rc.lpLockedPct)>1?N(rc.lpLockedPct):N(rc.lpLockedPct)*100;}
+  else{var bsum=0,bcnt=0;(Array.isArray(rc.markets)?rc.markets:[]).forEach(function(m){var lp=m.lp||{};if(lp.lpLockedPct!=null){bsum+=N(lp.lpLockedPct)>1?N(lp.lpLockedPct):N(lp.lpLockedPct)*100;bcnt++;}else if(lp.lpLocked!=null){var sup=N(lp.lpTotalSupply)||N(lp.lpMaxSupply);if(sup>0){bsum+=N(lp.lpLocked)/sup*100;bcnt++;}}});if(bcnt)bp=bsum/bcnt;}
+  D.burntPct=Math.min(100,Math.round(bp*10)/10);
+  // Risks
+  var risks=Array.isArray(rc.risks)?rc.risks:[];
+  D.allRisks=risks;
+  function fR(){
+    var kws=Array.prototype.slice.call(arguments);
+    return risks.find(function(r){return kws.some(function(k){return S(r.name,"").toLowerCase().indexOf(k)>=0;});});
+  }
+  function pV(r){if(!r)return 0;if(r.value){var n=parseFloat(String(r.value).replace(/[%$, ]/g,""));if(!isNaN(n))return n;}return N(r.score);}
+  D.bundlerPct =Math.round(pV(fR("bundled supply","bundl"))*10)/10;
+  D.snipersPct =Math.round(pV(fR("sniper","high amount of sniper"))*10)/10;
+  D.phishingPct=Math.round(pV(fR("known attack","attack vector","phish","copycat","scam wallet"))*10)/10;
+  var crR=fR("creator history","rugged token","previous rug");
+  D.creatorRisk=crR?S(crR.description)||S(crR.name)||null:null;
+  // Score (0-100, higher = more dangerous)
+  var sn=rc.scoreNormalised!=null?N(rc.scoreNormalised):null;
+  var sr=N(rc.score);
+  D.score=sn!=null?Math.round(Math.min(100,Math.max(0,sn))):sr>0?Math.min(100,Math.round(sr/100)):0;
+  D.numHolders=I(rc.totalHolders)||holders.length;
+  D.mintRevoked  =rc.mintAuthority  ===null;
+  D.freezeRevoked=rc.freezeAuthority===null;
+  D.isHoneypot=!!(fR("honeypot","cannot sell","transfer hook")&&fR("honeypot","cannot sell","transfer hook").level==="danger");
+  D.isRugged=rc.rugged===true;
+  D.graphInsiders=I(rc.graphInsidersDetected)>0;
+  D.metaMutable=rc.tokenMeta?rc.tokenMeta.mutable!==false:false;
+  return D;
+}
+
+// ══ FETCH TOKEN ══════════════════════════════════════════════════════
+var cache={};
+function fetchToken(ca){
+  return Promise.all([
+    gf("/api/token?ca="+ca,16000),
+    gf("https://api.dexscreener.com/latest/dex/tokens/"+ca),
+    gf("https://api.dexscreener.com/orders/v1/solana/"+ca),
+    gf("https://api.dexscreener.com/token-boosts/latest/v1"),
+  ]).then(function(arr){
+    var tkData=arr[0], pairs=arr[1], orders=arr[2], boosts=arr[3];
+    var gp=(tkData&&tkData.goplus)||null;
+    var rc=(tkData&&tkData.rugcheck)||null;
+    console.log("[scan] GoPlus=",!!gp,"RC=",!!rc,"rcStatus=",tkData&&tkData.hasRC);
+    var allP=((pairs&&pairs.pairs)||[]).filter(function(p){return p.chainId==="solana";});
+    var p=allP.sort(function(a,b){return N(b.liquidity&&b.liquidity.usd)-N(a.liquidity&&a.liquidity.usd);})[0]||null;
+    if(!gp&&!rc&&!p)throw new Error("Token not found on any source — verify the CA.");
+    var gpParsed=parseGP(gp);
+    var rcParsed=parseRC(rc);
+    // Merge — prefer RugCheck for on-chain, GoPlus fills gaps
+    var caL=ca.toLowerCase();
+    var ao=(Array.isArray(orders)?orders:[]).filter(function(o){return["approved","processing","on-hold"].indexOf(o.status)>=0;});
+    var bsts=(Array.isArray(boosts)?boosts:[]).filter(function(b){return b.tokenAddress&&b.tokenAddress.toLowerCase()===caL&&b.chainId==="solana";});
+    var bTotal=bsts.reduce(function(s,b){return s+N(b.totalAmount);},0);
+    var paid=[];
+    if(ao.some(function(o){return o.type==="tokenAd"||o.type==="trendingBarAd";}))paid.push("DEX Ad ✓");
+    if(ao.some(function(o){return o.type==="communityTakeover";}))paid.push("CTO ✓");
+    if(bTotal>0)paid.push("Boosted ⚡");
+    var pBT=(p&&p.baseToken)||{};
+    // Name priority: RC > GP > DexScreener
+    var gpName=gp?S(gp.token_name):null;
+    var gpSym=gp?S(gp.token_symbol):null;
+    var name=rcParsed.name||gpName||S(pBT.name)||"Unknown";
+    var sym=rcParsed.symbol||gpSym||S(pBT.symbol)||"???";
+    // Risk metrics — RC primary, GoPlus fills if RC unavailable
+    var top10=rcParsed.top10Pct||gpParsed.top10Pct;
+    var devHold=rcParsed.devPct||gpParsed.devPct;
+    var insiders=rcParsed.insidersPct;
+    var bundlers=rcParsed.bundlerPct;
+    var snipers=rcParsed.snipersPct;
+    var phishing=rcParsed.phishingPct;
+    var lp=rcParsed.burntPct||gpParsed.lpLocked;
+    var holders=rcParsed.numHolders||gpParsed.holderCount;
+    // Mint/freeze: RC has definitive answer
+    var mintRev=rcParsed.mintRevoked;
+    if(mintRev===null&&gp)mintRev=(gp.mint_authority===null||gp.mint_authority===""||gp.is_mintable==="0");
+    var frzRev=rcParsed.freezeRevoked;
+    if(frzRev===null&&gp)frzRev=(gp.freeze_authority===null||gp.freeze_authority===""||gp.is_freezable==="0");
+    // Score: RC score, else compute from GoPlus flags
+    var score=null;
+    if(rc)score=rcParsed.score;
+    else if(gp){
+      var penalty=0;
+      if(gpParsed.isHoneypot)penalty+=80;
+      if(gpParsed.cannotSell)penalty+=60;
+      if(gpParsed.mintAuth&&gpParsed.mintAuth!=="")penalty+=30;
+      if(gpParsed.top10Pct>60)penalty+=20;
+      if(gpParsed.top10Pct>40)penalty+=10;
+      if(lp<10)penalty+=25;
+      score=Math.min(100,penalty);
+    }
+    return{
+      ca,name,sym,
+      price:N(p&&p.priceUsd),priceChange:N(p&&p.priceChange&&p.priceChange.h24),
+      mcap:N(p&&p.marketCap)||N(p&&p.fdv),fdv:N(p&&p.fdv)||N(p&&p.marketCap),
+      volume24h:N(p&&p.volume&&p.volume.h24),liquidity:N(p&&p.liquidity&&p.liquidity.usd),
+      txnsBuys:I(p&&p.txns&&p.txns.h24&&p.txns.h24.buys),txnsSells:I(p&&p.txns&&p.txns.h24&&p.txns.h24.sells),
+      dexUrl:S(p&&p.url)||"https://dexscreener.com/solana/"+ca,
+      paidLabel:paid.length?paid.join(" · "):"None",anyPaid:paid.length>0,
+      score,top10,devHold,insiders,bundlers,snipers,phishing,lp,holders,
+      mintRev,frzRev,
+      isHoneypot:rcParsed.isHoneypot||gpParsed.isHoneypot,
+      isRugged:rcParsed.isRugged,
+      graphInsiders:rcParsed.graphInsiders,
+      metaMutable:rcParsed.metaMutable||gpParsed.isMutable,
+      allRisks:rcParsed.allRisks,
+      creatorRisk:rcParsed.creatorRisk,
+      gpFlags:gpParsed.gpFlags,
+      hasRC:!!(rc&&rc.mint),
+      hasGP:!!gp,
+      hasDEX:!!p,
+    };
+  });
+}
+
+// ══ GRID ═════════════════════════════════════════════════════════════
+function mkGrid(id,items){
+  var html="";
+  items.forEach(function(m){
+    html+="<div class=\"mc "+(m.lv||"info")+"\">";
+    html+="<div class=\"mc-l\">"+m.label+"</div>";
+    html+="<div class=\"mc-v "+(m.lv||"info")+"\">"+m.value+"</div>";
+    html+="<div class=\"mc-s\">"+(m.sub||"")+"</div>";
+    if(m.src)html+="<div class=\"mc-src\">"+m.src+"</div>";
+    html+="</div>";
+  });
+  $(id).innerHTML=html;
+}
+
+// ══ RENDER ════════════════════════════════════════════════════════════
+function render(d){
+  // Header
+  var sym=S(d.sym,"???");
+  $("tokAv").textContent=sym[0].toUpperCase();
+  $("tokName").textContent=S(d.name,"Unknown")+" ("+sym+")";
+  $("tokCa").textContent=d.ca.slice(0,10)+"…"+d.ca.slice(-8);
+  $("tokCa").onclick=function(){
+    if(navigator.clipboard)navigator.clipboard.writeText(d.ca);
+    $("tokCa").textContent="✓ Copied!";
+    setTimeout(function(){$("tokCa").textContent=d.ca.slice(0,10)+"…"+d.ca.slice(-8);},1500);
+  };
+  $("tokMc").textContent=d.mcap>0?"MCap "+fmt(d.mcap):"";
+  $("tokPr").textContent=fmtP(d.price);
+  var chg=N(d.priceChange);
+  $("tokCh").textContent=(chg>=0?"▲":"▼")+Math.abs(chg).toFixed(2)+"%";
+  $("tokCh").className="tch "+(chg>=0?"pos":"neg");
+  $("tokFd").textContent=(d.fdv>0&&d.fdv!==d.mcap)?"FDV "+fmt(d.fdv):"";
+  // Source badges
+  var sb="";
+  if(d.hasGP)sb+="<span class=\"srb ok\">✓ GoPlus</span>";
+  else sb+="<span class=\"srb no\">✗ GoPlus</span>";
+  if(d.hasRC)sb+="<span class=\"srb ok\">✓ RugCheck</span>";
+  else sb+="<span class=\"srb no\">✗ RugCheck</span>";
+  if(d.hasDEX)sb+="<span class=\"srb ok\">✓ DexScreener</span>";
+  else sb+="<span class=\"srb no\">✗ DexScreener</span>";
+  $("srcRow").innerHTML=sb;
+  // Score
+  var sc=d.score;
+  var circ=238.76;
+  var hasScore=(sc!==null&&sc!==undefined);
+  if(hasScore){
+    var scNum=Math.round(N(sc));
+    $("scoreArc").style.strokeDashoffset=circ-(scNum/100)*circ;
+    var col=scNum<=30?"#00ff88":scNum<=60?"#ffd60a":"#ff3b5c";
+    $("scoreArc").style.stroke=col;
+    $("scoreN").textContent=scNum;$("scoreN").style.color=col;
+    $("scScore").textContent=scNum+" / 100";$("scScore").style.color=col;
+    var bLabel,bCls;
+    if(d.isHoneypot){bLabel="HONEYPOT 🍯";bCls="danger";}
+    else if(d.isRugged){bLabel="RUGGED 💀";bCls="danger";}
+    else if(scNum<=30){bLabel="Good ✅";bCls="good";}
+    else if(scNum<=60){bLabel="Warning ⚠️";bCls="warn";}
+    else{bLabel="Danger 🚨";bCls="danger";}
+    $("scBadge").innerHTML="<span class=\"scbdg "+bCls+"\">"+bLabel+"</span>";
+    var src=d.hasRC?"RugCheck on-chain score":d.hasGP?"GoPlus Security score":"estimated";
+    var sub=src;
+    if(d.creatorRisk)sub+=" · ⚠️ "+d.creatorRisk;
+    $("scSub").textContent=sub;
+  }else{
+    $("scoreArc").style.strokeDashoffset=circ;$("scoreArc").style.stroke="rgba(255,255,255,.08)";
+    $("scoreN").textContent="?";$("scoreN").style.color="var(--mu)";
+    $("scScore").textContent="N/A";$("scScore").style.color="var(--mu)";
+    $("scBadge").innerHTML="<span class=\"scbdg muted\">No Score Data</span>";
+    $("scSub").textContent="";
+  }
+  // Market grid
+  var liqP=d.mcap>0?(d.liquidity/d.mcap*100).toFixed(1)+"%":"N/A";
+  mkGrid("mktGrid",[
+    {label:"Price",     value:fmtP(d.price),                                               sub:"current USD",          lv:"info",  src:"DexScreener"},
+    {label:"24h Change",value:(chg>=0?"▲":"▼")+Math.abs(chg).toFixed(2)+"%",              sub:"price movement",        lv:chg<-20?"danger":chg<0?"warn":"safe",src:"DexScreener"},
+    {label:"Mkt Cap",   value:fmt(d.mcap),                                                 sub:"circulating",           lv:"info",  src:"DexScreener"},
+    {label:"Vol 24h",   value:fmt(d.volume24h),                                            sub:"traded today",          lv:"info",  src:"DexScreener"},
+    {label:"Liquidity", value:fmt(d.liquidity),                                            sub:liqP+" of MCap",        lv:d.liquidity<50000?"danger":d.liquidity<200000?"warn":"safe",src:"DexScreener"},
+    {label:"TXs 24h",   value:fmtN(d.txnsBuys+d.txnsSells),                               sub:d.txnsBuys+"B / "+d.txnsSells+"S",lv:"info",src:"DexScreener"},
+    {label:"Holders",   value:d.holders>0?fmtN(d.holders):"N/A",                          sub:"unique wallets",        lv:lvlL(d.holders,100,500),src:d.hasRC?"RugCheck":"GoPlus"},
+    {label:"DEX Paid",  value:d.anyPaid?"✓ Paid":"✗ None",                                 sub:d.anyPaid?d.paidLabel:"not promoted",lv:d.anyPaid?"safe":"info",src:"DexScreener"},
+    {label:"Rug Score", value:hasScore?Math.round(N(sc))+" / 100":"N/A",                  sub:hasScore?(N(sc)<=30?"✅ Low risk":N(sc)<=60?"⚠️ Moderate":"🚨 High risk"):"unavailable",lv:!hasScore?"info":N(sc)>60?"danger":N(sc)>30?"warn":"safe",src:d.hasRC?"RugCheck":"GoPlus"},
+    {label:"LP Burnt",  value:d.lp>0?pct(d.lp):"⚠️ 0%",                                   sub:d.lp>80?"🔥 Locked!":d.lp>0?"partial":"NOT locked",lv:lvlL(d.lp,0,20),src:d.hasRC?"RugCheck":"GoPlus"},
+  ]);
+  // Risk grid
+  function rv(val,label,warnSrc){return{value:val>0?pct(val):"✅ 0%",sub:val>0?label:"none detected",src:warnSrc};}
+  mkGrid("riskGrid",[
+    Object.assign({label:"Insiders"},rv(d.insiders,"linked wallets",d.hasRC?"RugCheck":"GoPlus"),{lv:lvl(d.insiders,20,10)}),
+    Object.assign({label:"Bundlers"},rv(d.bundlers,"bundled supply",d.hasRC?"RugCheck":"GoPlus"),{lv:lvl(d.bundlers,20,10)}),
+    Object.assign({label:"Snipers"}, rv(d.snipers,"sniper bots",  d.hasRC?"RugCheck":"GoPlus"),{lv:lvl(d.snipers,15,8)}),
+    Object.assign({label:"Phishing"},rv(d.phishing,"flagged wallets",d.hasRC?"RugCheck":"GoPlus"),{lv:lvl(d.phishing,10,3)}),
+    Object.assign({label:"Dev Hold"},rv(d.devHold,"creator wallet",d.hasRC?"RugCheck":"GoPlus"),{lv:lvl(d.devHold,5,2)}),
+    Object.assign({label:"Top 10"},  rv(d.top10,"whale concentration",d.hasRC?"RugCheck":"GoPlus"),{lv:lvl(d.top10,40,25)}),
+    {label:"Graph Ins.",value:d.graphInsiders?"⚠️ YES":"✅ No",sub:d.graphInsiders?"insider network":"clean",lv:d.graphInsiders?"danger":"safe",src:"RugCheck"},
+  ]);
+  // Authorities
+  var ab=[];
+  if(d.mintRev===true)  ab.push({t:"✅ Mint Revoked",   c:"ok"});
+  if(d.mintRev===false) ab.push({t:"🚨 Mint ACTIVE",    c:"bad"});
+  if(d.frzRev===true)   ab.push({t:"✅ Freeze Revoked", c:"ok"});
+  if(d.frzRev===false)  ab.push({t:"⚠️ Freeze ACTIVE",  c:"warn"});
+  if(d.metaMutable)     ab.push({t:"⚠️ Meta Mutable",   c:"warn"});
+  if(d.isHoneypot)      ab.push({t:"🍯 HONEYPOT",       c:"bad"});
+  if(d.isRugged)        ab.push({t:"💀 RUGGED",         c:"bad"});
+  if(d.graphInsiders)   ab.push({t:"⚠️ Graph Insiders", c:"warn"});
+  (d.gpFlags||[]).forEach(function(f){ab.push(f);});
+  if(!ab.length)        ab.push({t:"✅ All Clear",      c:"ok"});
+  $("authWrap").innerHTML=ab.map(function(a){return"<span class=\"ab "+a.c+"\">"+a.t+"</span>";}).join("");
+  // Risk list
+  var srt=[].concat(d.allRisks||[]).sort(function(a,b){return({"danger":0,"warn":1,"warning":1,"info":2}[a.level]||9)-({"danger":0,"warn":1,"warning":1,"info":2}[b.level]||9);});
+  if(!srt.length){
+    $("risksWrap").innerHTML="<div style=\"color:"+(d.hasRC?"var(--g)":"var(--mu)")+";font-size:13px;padding:4px 0\">"+(d.hasRC?"✅ No risk factors detected by RugCheck":d.hasGP?"✅ GoPlus: No major flags — RugCheck unavailable":"ℹ️ No risk data available")+"</div>";
+  }else{
+    var rhtml="";
+    srt.forEach(function(r){
+      var lv=r.level==="warning"?"warn":(r.level||"info");
+      rhtml+="<div class=\"ri\">";
+      rhtml+="<span class=\"ri-ic\">"+(lv==="danger"?"🚨":lv==="warn"?"⚠️":"ℹ️")+"</span>";
+      rhtml+="<div><div class=\"ri-nm "+lv+"\">"+S(r.name,"Unknown");
+      if(r.value)rhtml+="<span class=\"ri-vl\">"+r.value+"</span>";
+      rhtml+="</div><div class=\"ri-dc\">"+S(r.description,"")+"</div></div></div>";
+    });
+    $("risksWrap").innerHTML=rhtml;
+  }
+  // BubbleMap auto-load
+  $("bmapFrame").src="https://app.bubblemaps.io/sol/token/"+d.ca;
+  // Trade
+  var ca=d.ca;
+  var trds=[
+    ["⚡","Axiom","https://axiom.trade/@jawiaplha/"+ca],
+    ["👨\u200d✈️","Padre","https://trade.padre.gg/rk/jawitrader?token="+ca],
+    ["📊","GMGN","https://gmgn.ai/sol/token/"+ca+"?ref=jawitrade"],
+    ["☀️","Photon","https://photon-sol.trdng.io/token/"+ca],
+    ["💹","DexScreener",d.dexUrl],
+    ["🛡️","RugCheck","https://rugcheck.xyz/tokens/"+ca],
+    ["🫧","BubbleMap","https://app.bubblemaps.io/sol/token/"+ca],
+    ["🔍","CheckDEX","https://www.checkdex.xyz/"+ca],
+  ];
+  var thtml="";
+  trds.forEach(function(t){
+    thtml+="<a href=\""+t[2]+"\" target=\"_blank\" class=\"trd\"><span class=\"trd-i\">"+t[0]+"</span>"+t[1]+"</a>";
+  });
+  $("tradeGrid").innerHTML=thtml;
+}
+
+// ══ SCAN ═════════════════════════════════════════════════════════════
+function scan(){
+  var ca=$("caInput").value.trim();
+  $("ebx").className="ebx";
+  if(!ca){showErr("Paste a Solana contract address");return;}
+  if(!validCA(ca)){showErr("Invalid CA — must be 32–44 base58 characters");return;}
+  $("scanBtn").disabled=true;$("scanBtn").textContent="⏳ Scanning…";
+  $("ld").className="ld on";$("res").className="";
+  var cached=cache[ca.toLowerCase()];
+  var promise;
+  if(cached&&Date.now()-cached.ts<5*60*1000){promise=Promise.resolve(cached.data);}
+  else{promise=fetchToken(ca).then(function(data){cache[ca.toLowerCase()]={data:data,ts:Date.now()};return data;});}
+  promise.then(function(data){
+    $("ld").className="ld";$("res").className="on";
+    render(data);
+    setTimeout(function(){$("res").scrollIntoView({behavior:"smooth",block:"start"});},100);
+  }).catch(function(err){
+    $("ld").className="ld";
+    showErr(err.message||"Scan failed — please try again");
+  }).finally(function(){
+    $("scanBtn").disabled=false;$("scanBtn").textContent="⚡ Scan Token";
+  });
+}
+function showErr(m){$("ebx").className="ebx on";$("ebx").textContent="❌ "+m;}
+$("caInput").addEventListener("keydown",function(e){if(e.key==="Enter")scan();});
+
+// ══ INIT ══════════════════════════════════════════════════════════════
+loadPrices();   setInterval(loadPrices,   60000);
+loadPulse();    setInterval(loadPulse,   120000);
+loadTrending(); setInterval(loadTrending, 60000);
+</script>
+</body>
+</html>
